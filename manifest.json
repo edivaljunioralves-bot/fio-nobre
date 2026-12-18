@@ -1,0 +1,14 @@
+{
+  "name": "Fio Nobre",
+  "short_name": "Fio Nobre",
+  "description": "Gestão para barbeiros de prótese capilar",
+  "start_url": "admin.html#m-agenda",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121114",
+  "theme_color": "#121114",
+  "icons": [
+    { "src": "fio-nobre-icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "fio-nobre-icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

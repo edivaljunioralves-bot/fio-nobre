@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#121114">
+<title>Fio Nobre</title>
+<link rel="icon" type="image/png" href="fio-nobre-icone-192.png">
+<link rel="apple-touch-icon" href="fio-nobre-icone-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fio Nobre">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#121114;color:#F3EFE6;font:12px/1.4 Inter,-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+.cx{width:100%;max-width:380px}
+.marca{display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
+.marca svg{width:72px;height:72px}
+.marca h1{margin:10px 0 0;font:700 34px/1 "Playfair Display",Georgia,serif;background:linear-gradient(180deg,#F1D79A,#B8904A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca small{margin-top:8px;font-size:10px;letter-spacing:.28em;color:#B8904A;font-weight:600}
+.card{background:#1B1A1E;border:1px solid #2A282E;border-radius:20px;padding:18px;box-shadow:0 18px 40px #0007}
+.abas{display:flex;background:#121114;border-radius:12px;padding:4px;margin-bottom:16px}
+.abas button{flex:1;height:40px;border:0;border-radius:9px;background:transparent;color:#A9A294;font:700 11px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s ease-out,color .2s ease-out}
+.abas button[aria-selected=true]{background:#2A282E;color:#F3EFE6;box-shadow:0 2px 8px #0006}
+label{display:block;font-weight:700;font-size:11px;margin:12px 0 6px;color:#D8D0C0}
+input{width:100%;height:48px;border-radius:12px;border:1px solid #34313A;background:#121114;color:#F3EFE6;padding:0 14px;font:16px Inter,sans-serif;outline:none;transition:border-color .15s}
+input:focus{border-color:#B8904A}
+.dica{font-size:10px;font-style:italic;color:#8D877B;margin-top:6px}
+.btn{width:100%;height:48px;margin-top:18px;border:0;border-radius:24px;background:linear-gradient(180deg,#D7B26A,#B8904A);color:#121114;font:700 12px Inter,sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 6px 16px #B8904A40;transition:transform .1s ease-out,box-shadow .1s ease-out,filter .1s}
+.btn:active{transform:scale(.97);filter:brightness(.92);box-shadow:0 2px 8px #B8904A30}
+.btn:disabled{opacity:.6}
+.msg{min-height:18px;margin-top:12px;font-size:12px;text-align:center}
+.msg.erro{color:#FF8A80}.msg.ok{color:#8FD19E}
+.rodape{text-align:center;margin-top:18px;font-size:10px;font-style:italic;color:#6F6A61}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="cx">
+  <div class="marca">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D79A"/><stop offset="1" stop-color="#B8904A"/></linearGradient></defs><path d="M28 80 V30 C28 22 36 20 40 27 L60 73 C64 80 72 78 72 70 V20" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 20 C74 12 82 10 86 14" fill="none" stroke="#F1D79A" stroke-width="4" stroke-linecap="round"/></svg>
+    <h1>Fio Nobre</h1>
+    <small>PRÓTESE CAPILAR</small>
+  </div>
+  <div class="card">
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" id="t-ent" aria-selected="true">Entrar</button>
+      <button type="button" role="tab" id="t-cad" aria-selected="false">Criar conta</button>
+    </div>
+    <form id="f" autocomplete="on" novalidate>
+      <div id="c-nome" hidden><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: Carlos Andrade"></div>
+      <label for="email">E-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">
+      <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha">
+      <div class="dica" id="dica" hidden>Pelo menos 6 caracteres.</div>
+      <button class="btn" id="ir" type="submit">Entrar</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <p class="rodape">Agenda, clientes, próteses e financeiro do seu atendimento.</p>
+</main>
+<script src="supabase.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+  var C=window.FN_CONFIG,sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"fio-nobre-auth"}});
+  var cad=false,$=function(i){return document.getElementById(i)};
+  sb.auth.getSession().then(function(r){if(r.data.session)location.replace("admin.html")});
+  function modo(c){cad=c;$("t-ent").setAttribute("aria-selected",!c);$("t-cad").setAttribute("aria-selected",c);$("c-nome").hidden=!c;$("dica").hidden=!c;$("ir").textContent=c?"Criar conta":"Entrar";$("senha").setAttribute("autocomplete",c?"new-password":"current-password");msg("")}
+  function msg(t,tipo){var m=$("msg");m.textContent=t||"";m.className="msg"+(tipo?" "+tipo:"")}
+  $("t-ent").onclick=function(){modo(false)};$("t-cad").onclick=function(){modo(true)};
+  function entrar(email,senha){return sb.auth.signInWithPassword({email:email,password:senha}).then(function(r){if(r.error)throw r.error;location.replace("admin.html")})}
+  $("f").onsubmit=function(ev){ev.preventDefault();
+    var email=$("email").value.trim().toLowerCase(),senha=$("senha").value,nome=$("nome").value.trim(),b=$("ir");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg("Confira o e-mail.","erro");return}
+    if(senha.length<6){msg("A senha precisa de pelo menos 6 caracteres.","erro");return}
+    if(cad&&!nome){msg("Escreva seu nome.","erro");return}
+    b.disabled=true;b.textContent=cad?"Criando…":"Entrando…";msg("");
+    var p=cad?fetch(C.url+"/functions/v1/cadastro",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({email:email,senha:senha,nome:nome})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.erro||"Não consegui criar a conta.");msg("Conta criada. Entrando…","ok");return entrar(email,senha)}):entrar(email,senha);
+    p.catch(function(e){var t=String(e&&e.message||e);if(/invalid login|credentials/i.test(t))t="E-mail ou senha não conferem.";else if(/fetch|network/i.test(t))t="Sem internet. Tente de novo.";msg(t,"erro");b.disabled=false;b.textContent=cad?"Criar conta":"Entrar"});
+  };
+})();
+</script>
+</body>
+</html>
